@@ -55,6 +55,15 @@ async def pedrapapeltesoura(ctx , player):
     
     else:
         await ctx.send(f"{comp} - O computador ganhou!")
+@bot.command()
+async def meme(ctx):
+    lista_de_imagens = os.listdir("images") # images é a pasta de armazenamento dos memes 
+    sortear_imagem = random.choice(lista_de_imagens)
+    with open("images/" + sortear_imagem, 'rb') as f:
+        #Vamos armazenar o arquivo convertido da biblioteca do Discord nesta variável!
+        picture = discord.File(f)
+    # Podemos então enviar esse arquivo como um parâmetro
+    await ctx.send(file=picture)
 
 @bot.command()
 async def echo(ctx, *, message):
