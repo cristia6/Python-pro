@@ -65,6 +65,18 @@ async def meme(ctx):
     # Podemos então enviar esse arquivo como um parâmetro
     await ctx.send(file=picture)
 
+def get_pikachu_image_url():    
+    url = 'https://pokeapi.co/api/v2/pokemon/25'  # URL da API para o Pokémon Pikachu
+    res = requests.get(url)
+    data = res.json()
+    return data['sprites']['front_default']  # Retorna a URL da imagem do Pokémon
+
+@bot.command("pikachu")
+async def pikachu(ctx):
+    '''Uma vez que chamamos o comando pikachu, o programa chama a função get_pikachu_image_url '''
+    image_url = get_pikachu_image_url()
+    await ctx.send(image_url)
+
 @bot.command()
 async def echo(ctx, *, message):
     await ctx.send(message)
