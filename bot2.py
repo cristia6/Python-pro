@@ -152,4 +152,16 @@ async def lixeira(ctx , *, lixo=None):
 
     lixo = lixo.lower().strip()
 
+@bot.command()
+async def check(ctx):
+    if ctx.message.attachments:
+
+        for attachment in ctx.message.attachments:
+            file_name = attachment.filename
+            file_url = attachment.url
+            await attachment.save(f"images/{attachment.filename}")
+            await ctx.send(get_class(model_path = "./keras_model.h5", labels_path = "labels.txt", image_path = f"./images/{attachment.filename}"))
+    else:
+        await ctx.send("Nenhum arquivo anexado.")
+
 bot.run("COLOQUE SEU TOKEN AQUI")
