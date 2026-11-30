@@ -25,7 +25,7 @@ O projeto foi feito com Python, discord.py e um modelo treinado no Google Teacha
 
 1. Clone o repositório:
 ```bash
-git clone SEU_LINK_DO_GITHUB_AQUI
+git clone https://github.com/cristia6/Python-pro.git
 
 2. Instale as dependências:
 pip install discord.py tensorflow pillow numpy
